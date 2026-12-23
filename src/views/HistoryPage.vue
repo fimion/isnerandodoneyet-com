@@ -53,8 +53,8 @@ const timeline: TimelineEntry[] = [
     year: 2021,
     title: 'Voluntold',
     description:
-      'The record starts here: one article and a Virtual Coffee lightning talk on leveraging developer community. In December, fimion decided talk was not enough and shipped a one-page site asking "Is Nerando done yet?" The answer, in big letters: NO. A goal list for 2022 followed within hours.',
-    highlights: ['1 article published', 'Virtual Coffee lightning talk', 'fimion ships the first version (Dec 2021)'],
+      'The record starts here: one article, a Virtual Coffee lightning talk on READMEs and a Virtual Coffee Podcast interview. In December, fimion decided talk was not enough and shipped a one-page site asking "Is Nerando done yet?" The answer, in big letters: NO. A goal list for 2022 followed within hours.',
+    highlights: ['1 article published', 'Virtual Coffee lightning talk + podcast', 'fimion ships the first version (Dec 2021)'],
   },
   {
     year: 2022,
@@ -67,15 +67,15 @@ const timeline: TimelineEntry[] = [
     year: 2023,
     title: 'Writing Volume',
     description:
-      '5 articles published — the writing pace accelerated. Conference work pulled toward the "How !To Be Mentored" talk that would become a recurring keynote thread across future years.',
-    highlights: ['5 articles published', 'KittLabs talk — Tackling 10 Tech Terrors', 'ConnectTech talk — Essential People Skills'],
+      '4 articles published — the writing pace accelerated. Conference work pulled toward the "How !To Be Mentored" talk that would become a recurring keynote thread across future years.',
+    highlights: ['4 articles published', 'KittLabs talk — Tackling 10 Tech Terrors', 'ConnectTech talk — Essential People Skills'],
   },
   {
     year: 2024,
     title: 'Rebuilding Momentum',
     description:
-      'A reset year. Two talks, two articles, two podcast/media appearances — not the numbers, but the habit held.',
-    highlights: ['Orlando Code Camp + ConnectTech talks', 'Virtual Coffee Podcast appearance', 'GEO writing series began'],
+      'A reset year. Three talks, two articles, two podcast/media appearances — not the numbers, but the habit held.',
+    highlights: ['Orlando Code Camp, Atlanta JUG + ConnectTech talks', 'Virtual Coffee Podcast appearance', 'GEO writing series began'],
   },
   {
     year: 2025,
