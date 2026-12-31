@@ -38,7 +38,7 @@ const yearsPath = 'src/data/years.ts';
 const currentYear = new Date().getFullYear();
 
 const failures = new Map(); // AC -> string[]
-const ACS = ['AC1', 'AC3', 'AC4', 'AC5', 'AC6', 'AC7', 'AC8', 'AC30.2', 'AC30.3', 'AC30.4', 'AC30.5', 'AC30.6', 'AC75.2', 'AC75.3', 'AC75.4', 'AC54.3', 'AC54.5', 'AC54.6', 'AC54.7'];
+const ACS = ['AC1', 'AC3', 'AC4', 'AC5', 'AC6', 'AC7', 'AC8', 'AC15', 'AC30.2', 'AC30.3', 'AC30.4', 'AC30.5', 'AC30.6', 'AC75.2', 'AC75.3', 'AC75.4', 'AC54.3', 'AC54.5', 'AC54.6', 'AC54.7'];
 for (const ac of ACS) failures.set(ac, []);
 const fail = (ac, msg) => failures.get(ac).push(msg);
 
@@ -240,6 +240,19 @@ const arch = present.find((p) => p.route === '/archives');
 if (arch) {
   for (const y of pastYears) if (!arch.html.includes(`href="/year/${y.year}"`)) fail('AC5', `archives: no href="/year/${y.year}"`);
   if (current && !arch.html.includes('href="/current"')) fail('AC5', 'archives: no href="/current" for the current year');
+}
+
+// AC15: every goal column links to its own heading, including in archived years.
+for (const p of present.filter((x) => x.data || (x === cur && current))) {
+  if (!p.app) continue;
+  const columns = tags(p.app, 'section').filter((tag) => attr(tag, 'class')?.split(/\s+/).includes('goal-column'));
+  const headings = tags(p.app, 'h2').map((tag) => attr(tag, 'id'));
+  if (!columns.length) fail('AC15', `${p.file}: no goal columns`);
+  for (const column of columns) {
+    const id = attr(column, 'aria-labelledby');
+    if (!id || !headings.includes(id) || !hasHref(p.app, `#${id}`))
+      fail('AC15', `${p.file}: missing goal heading or link for ${id}`);
+  }
 }
 
 // AC6: per-page head
