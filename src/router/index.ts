@@ -1,3 +1,4 @@
+import { nextTick } from 'vue';
 import { createRouter, type RouteLocationNormalized, type Router, type RouterHistory } from 'vue-router';
 import { initialYears } from '../data/years';
 import { pageMeta } from '../seo/pageMeta';
@@ -53,12 +54,19 @@ export function createAppRouter(history: RouterHistory): Router {
   return createRouter({
     history,
     routes,
-    scrollBehavior(_to, _from, savedPosition) {
-      if (savedPosition) {
-        return savedPosition;
-      } else {
-        return { top: 0 };
+    async scrollBehavior(to, _from, savedPosition) {
+      if (savedPosition) return savedPosition;
+      if (!to.hash) return { top: 0 };
+
+      // A direct visit via /year/:year can redirect before the app mounts.
+      await nextTick();
+      const target = document.getElementById(to.hash.slice(1));
+      if (target) {
+        // Native scrolling respects the page's scroll-padding for the sticky header.
+        target.scrollIntoView();
+        return false;
       }
+      return { top: 0 };
     },
   });
 }

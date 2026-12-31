@@ -56,7 +56,9 @@ const hiddenOnMobile = computed(() => Math.max(cards.value.length - MOBILE_PREVI
   <section class="goal-column" :aria-labelledby="headingId">
     <header class="goal-head">
       <div class="flex items-baseline justify-between gap-4">
-        <h2 :id="headingId" class="goal-name">{{ goal.title }}</h2>
+        <h2 :id="headingId" class="goal-name">
+          <a :href="`#${headingId}`" class="font-bold">{{ goal.title }}</a>
+        </h2>
         <p class="goal-count">
           {{ goal.completed }}<span class="goal-total">/{{ goal.total }}</span>
         </p>
@@ -156,7 +158,8 @@ const hiddenOnMobile = computed(() => Math.max(cards.value.length - MOBILE_PREVI
 }
 
 .goal-name {
-  @apply m-0 text-lg font-bold text-strong;
+  /* Keep the column's top padding when jumping below the sticky header. */
+  @apply m-0 scroll-mt-5 text-lg font-bold text-strong;
   letter-spacing: 0;
 }
 
